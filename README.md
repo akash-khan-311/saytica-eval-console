@@ -8,7 +8,7 @@ Built with **Next.js (App Router), TypeScript, Tailwind CSS, and ShadCN UI**, fo
 
 # 🌐 Live Demo
 
-https://your-deployment-url.vercel.app
+https://saytica-eval-console.vercel.app/
 
 ---
 
