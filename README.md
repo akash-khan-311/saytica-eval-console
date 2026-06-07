@@ -1,36 +1,167 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Saytica Eval Console
 
-## Getting Started
+A lightweight full-stack **AI Model Evaluation & Task Management Dashboard** built for Saytica take-home assignment.
 
-First, run the development server:
+Built with **Next.js (App Router), TypeScript, Tailwind CSS, and ShadCN UI**, focusing on clean architecture, data handling, and UI/UX decisions.
 
+---
+
+# 🌐 Live Demo
+
+https://your-deployment-url.vercel.app
+
+---
+
+# 📌 Project Overview
+
+This project contains **two main modules**:
+
+---
+
+## 1️⃣ Model Leaderboard
+
+A sortable and searchable dashboard that displays AI model performance.
+
+### Features:
+- Displays AI models with:
+  - Accuracy
+  - Latency (ms)
+  - Cost per 1k requests
+- Sorting options:
+  - Accuracy (desc)
+  - Latency (asc)
+  - Cost (asc)
+- Search by model name
+- Filter by provider
+- Handles missing / inconsistent data (null-safe UI)
+
+---
+
+## 2️⃣ Task Board
+
+A role-based task management system with two views:
+
+### 👨‍💻 Annotator View
+- Shows only assigned tasks
+- Updates task status:
+  - pending → in_progress → done
+- Status updates via API
+
+### 🧑‍💼 Client View
+- Read-only dashboard
+- Shows project-level summary:
+  - Total tasks
+  - Pending / In Progress / Done counts
+  - Completion percentage
+
+---
+
+# 🧠 Key Technical Decisions
+
+### ✅ Next.js API Routes (No Express)
+Used built-in API routes to keep the project lightweight and avoid unnecessary backend complexity.
+
+---
+
+### ✅ Data Normalization
+Handled inconsistent JSON data:
+- Trimmed strings
+- Normalized casing
+- Default values for null/empty fields (N/A fallback)
+
+---
+
+### ✅ In-Memory Updates
+Task updates are handled in-memory for simplicity (no database required for this scope).
+
+---
+
+### ✅ Minimal State Management
+Used React hooks only:
+- useState
+- useEffect
+- useMemo
+
+No external state library needed.
+
+---
+
+# 🏗 Tech Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- ShadCN UI
+- REST API (Next.js Route Handlers)
+
+---
+
+# 📁 Project Structure
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+src/
+├── app/
+│ ├── api/
+│ │ ├── models/
+│ │ ├── tasks/
+│ │ └── tasks/[id]/
+│ │
+│ ├── leaderboard/
+│ ├── task-board/
+│ └── page.tsx
+│
+├── data/
+│ ├── models.json
+│ └── tasks.json
+│
+├── components/
+├── types/
+```
+---
+# API Endpoints
+
+### GET MODELS
+```bash
+GET /api/models 
+```
+### GET Task
+```bash
+GET /api/tasks 
+```
+### PATCH Task Status
+```bash
+PATCH /api/tasks/:id
+```
+ ### Request Body
+```bash
+{
+  "status": "pending | in_progress | done"
+ }
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Core Features Summary
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📊 Model Leaderboard
+- Search functionality
+- Sorting by multiple metrics
+- Provider filtering
+- Clean handling of missing values
+- Responsive table UI
+## 📋 Task Board
+- Role-based UI (Annotator / Client)
+- Task status management system
+- Real-time UI update after API call
+- Client-side analytics dashboard
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚖️ Trade-offs
+- ❌ No database (simplified for take-home scope)
+- ❌ No authentication system (role simulated in UI)
+- ❌ In-memory updates instead of persistent storage
+- ✅ Focus on UI/UX quality and architecture clarity
+- ✅ Fast development within strict time limit (24h)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 🚀 Deployment Guide
+### Steps:
+1. Push repository to GitHub
+2. Import project into Vercel
+3. Click Deploy
+4. No additional configuration required
